@@ -1,0 +1,27 @@
+echo ""
+echo " __          __  _     __  __             "
+echo " \ \        / / | |   |  \/  |            "
+echo "  \ \  /\  / /__| |__ | \  / | __ _ _ __  "
+echo "   \ \/  \/ / _ \ '_ \| |\/| |/ _\` | '_ \ "
+echo "    \  /\  /  __/ |_) | |  | | (_| | |_) |"
+echo "     \/  \/ \___|_.__/|_|  |_|\__,_| .__/ "
+echo "                                   | |    "
+echo "                                   |_|    "
+echo ""
+echo -e "\n[+] Starting NetScanner docker setup"
+echo "[+] Creating required dirs"
+mkdir /tmp/net-scanner 2> /dev/null
+echo "[+] Pull NetScanner from docker hub"
+docker pull net-scanner:latest
+echo "[+] Remove old NetScanner container"
+docker stop net-scanner 2> /dev/null
+docker rm net-scanner 2> /dev/null
+echo "[+] Run NetScanner container"
+docker run -d --name net-scanner -h net-scanner -p 8000:8000 -v /tmp/net-scanner:/opt/xml net-scanner:latest
+echo "[+] Configure TimeZone for container"
+docker exec -ti net-scanner bash /root/tzdata.sh
+echo "[+] Restart container"
+docker restart net-scanner
+echo "[+] Done"
+echo -e "\nNow you can point your browser to http://localhost:8000"
+echo "!! DO NOT EXPOSE NetScanner TO THE INTERNET, BE SMART !!"
